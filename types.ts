@@ -15,11 +15,13 @@ export interface Product {
   name: string;
   price: string;
   duration: string;
+  category: 'course' | 'service';
   shortDescription: string;
   description: string;
   whoIsItFor: string;
   whatYouWillLearn: string;
-  paymentLink: string;
+  keywords: string[];
+  paymentLink?: string;
   installmentLink?: string;
   kaspiLink?: string;
 }

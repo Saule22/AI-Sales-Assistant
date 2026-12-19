@@ -2,13 +2,26 @@
 import React, { useState, useEffect, useRef, useCallback } from 'react';
 import { Message, Role, Product } from './types';
 import { getBotResponse } from './services/geminiService';
-import { BOT_NAME, INITIAL_MESSAGE, PAYMENT_KEYWORDS, PAYMENT_CONFIRMATION_MESSAGE, PRODUCTS } from './constants';
+import { BOT_NAME, INITIAL_MESSAGE, PAYMENT_KEYWORDS, PAYMENT_CONFIRMATION_MESSAGE, PAYMENT_CONFIRMATION_MESSAGE_RU, PRODUCTS } from './constants';
 import ChatHeader from './components/ChatHeader';
 import ChatMessage from './components/ChatMessage';
 import ChatInput from './components/ChatInput';
 import ActionFooter from './components/ActionFooter';
 import Catalog from './components/catalog/Catalog';
 import PaymentConfirmationModal from './components/PaymentConfirmationModal';
+
+// All products may share one payment link, so the product is found by its name.
+// Returns null when no product or more than one product is mentioned.
+const findMentionedProduct = (text: string): Product | null => {
+  const lower = text.toLowerCase();
+  const found = PRODUCTS.filter(p => p.keywords.some(k => lower.includes(k)));
+  return found.length === 1 ? found[0] : null;
+};
+
+const hasPaymentLink = (text: string): boolean =>
+  PRODUCTS.some(p =>
+    [p.paymentLink, p.installmentLink, p.kaspiLink].some(link => !!link && text.includes(link))
+  );
 
 const App: React.FC = () => {
   const [messages, setMessages] = useState<Message[]>([INITIAL_MESSAGE]);
@@ -60,7 +73,7 @@ const App: React.FC = () => {
     if (isPaymentConfirmation) {
         setIsLoading(true);
         setTimeout(() => {
-            const botMessage: Message = { role: Role.BOT, content: PAYMENT_CONFIRMATION_MESSAGE };
+            const botMessage: Message = { role: Role.BOT, content: userTextLower.includes('оплатил') ? PAYMENT_CONFIRMATION_MESSAGE_RU : PAYMENT_CONFIRMATION_MESSAGE };
             setMessages((prev) => [...prev, botMessage]);
             setIsLoading(false);
             setProductToConfirm(null);
@@ -75,14 +88,11 @@ const App: React.FC = () => {
       const botResponse = await getBotResponse(text, messages);
       const botMessage: Message = { role: Role.BOT, content: botResponse };
       
-      let productFoundForThisTurn: Product | null = null;
-      for (const product of PRODUCTS) {
-        if (botResponse.includes(product.paymentLink) || (product.installmentLink && botResponse.includes(product.installmentLink))) {
-          productFoundForThisTurn = product;
-          break;
-        }
-      }
-      setProductToConfirm(productFoundForThisTurn);
+      setProductToConfirm(
+        hasPaymentLink(botResponse)
+          ? findMentionedProduct(botResponse) ?? findMentionedProduct(text)
+          : null
+      );
 
       setMessages((prev) => [...prev, botMessage]);
     } catch (err) {

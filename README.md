@@ -10,7 +10,7 @@ A chat assistant for small businesses. It answers customers' questions about cou
 
 - Chat with an AI sales consultant powered by Gemini
 - Catalog of courses and services with prices and durations
-- Purchase window with full payment, installment and Kaspi links
+- Purchase window with a Kaspi payment link
 - Opens as a regular web page or inside Telegram as a Mini App
 - Products, texts and links are kept in one file: `constants.ts`
 
@@ -48,13 +48,13 @@ Edit `constants.ts`:
 | Sales phrases | `generateSalesInfo` |
 | Assistant behavior | `SYSTEM_INSTRUCTION` |
 
-Products and prices are also mentioned in `generateSalesInfo` and `SYSTEM_INSTRUCTION`, so update them there too.
+Set `keywords` for each product: the app uses them to recognize which product is being discussed. Products and prices are also mentioned in `generateSalesInfo` and `SYSTEM_INSTRUCTION`, so update them there too.
 
 ## Limitations
 
 - **API key:** the key is built into the browser code. Run the app locally, or move the Gemini calls to a server before publishing it.
-- **Payments are not verified:** when a customer writes that they have paid, the app replies with a confirmation without checking the payment. Always check it yourself.
-- **Payment links:** the `example.com` links are placeholders. Replace them with your own.
+- **Payments are not verified:** when a customer writes that they have paid, the app only replies that the payment will be checked. Check it yourself.
+- **Payment links:** `kaspiLink` points to the author's account. Replace it with your own before use.
 - **Voice input is a demo:** the recording is not transcribed. A sample question is sent instead.
 
 ## Roadmap
@@ -88,7 +88,7 @@ Saule Uteulieva, Saule Ai Media · [Instagram](https://www.instagram.com/saule__
 
 - Чат с AI-консультантом по продажам на базе Gemini
 - Каталог курсов и услуг с ценами и сроками
-- Окно покупки со ссылками на полную оплату, рассрочку и Kaspi
+- Окно покупки со ссылкой на оплату через Kaspi
 - Работает как обычный сайт или внутри Telegram как Mini App
 - Товары, тексты и ссылки собраны в одном файле: `constants.ts`
 
@@ -126,13 +126,13 @@ npm run dev
 | Фразы для продаж | `generateSalesInfo` |
 | Поведение ассистента | `SYSTEM_INSTRUCTION` |
 
-Товары и цены упоминаются ещё в `generateSalesInfo` и `SYSTEM_INSTRUCTION`, поэтому обновите их и там.
+Для каждого товара задайте `keywords`: по ним приложение понимает, о каком товаре идёт речь. Товары и цены упоминаются ещё в `generateSalesInfo` и `SYSTEM_INSTRUCTION`, поэтому обновите их и там.
 
 ## Ограничения
 
 - **Ключ API:** он попадает в код, который загружается в браузер. Запускайте приложение локально или перенесите запросы к Gemini на сервер, прежде чем публиковать сайт.
-- **Оплата не проверяется:** если клиент напишет, что оплатил, приложение ответит подтверждением без проверки. Всегда проверяйте поступление сами.
-- **Ссылки на оплату:** адреса `example.com` стоят для примера. Замените их своими.
+- **Оплата не проверяется:** если клиент напишет, что оплатил, приложение только ответит, что оплату проверят. Проверяйте поступление сами.
+- **Ссылки на оплату:** `kaspiLink` ведёт на счёт автора. Перед использованием замените её своей.
 - **Голосовой ввод пока демонстрационный:** запись не расшифровывается, вместо неё отправляется готовый вопрос.
 
 ## Планы
