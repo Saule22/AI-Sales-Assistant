@@ -36,13 +36,15 @@ const PaymentConfirmationModal: React.FC<PaymentConfirmationModalProps> = ({ isO
           </div>
 
           <div className="space-y-3">
-            <button
-              onClick={() => onConfirm(product.paymentLink)}
-              className="w-full flex items-center justify-center px-4 py-3 rounded-xl font-bold text-white transition-all duration-300 ease-in-out bg-gradient-to-r from-blue-500 to-cyan-500 hover:scale-105 shadow-lg"
-            >
-              <CreditCardIcon />
-              <span>Толық төлеу</span>
-            </button>
+            {product.paymentLink && (
+              <button
+                onClick={() => onConfirm(product.paymentLink!)}
+                className="w-full flex items-center justify-center px-4 py-3 rounded-xl font-bold text-white transition-all duration-300 ease-in-out bg-gradient-to-r from-blue-500 to-cyan-500 hover:scale-105 shadow-lg"
+              >
+                <CreditCardIcon />
+                <span>Толық төлеу</span>
+              </button>
+            )}
             {product.installmentLink && (
               <button
                 onClick={() => onConfirm(product.installmentLink!)}
